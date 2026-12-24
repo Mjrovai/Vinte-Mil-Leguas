@@ -94,12 +94,12 @@ footer{padding:30px 0 50px;color:var(--suave);font-size:.85em;text-align:center}
   <div>
     <div class="autor">JÚLIO VERNE</div>
     <h1>Vinte Mil Léguas Submarinas</h1>
-    <p class="lead">O romance completo em português, traduzido do francês da edição Hetzel de 1871, com as 111 gravuras de Alphonse de Neuville e Édouard Riou. Leia on-line, baixe para o seu leitor, ouça o audiolivro completo, assista ao resumo narrado ou entre no <em>Nautilus</em> em 3D.</p>
+    <p class="lead">O romance completo em português, traduzido do francês da edição Hetzel de 1871, com as 111 gravuras de Alphonse de Neuville e Édouard Riou. Leia on-line, baixe para o seu leitor, ouça o audiolivro completo, assista ao vídeo narrado ou entre no <em>Nautilus</em> em 3D.</p>
     <div class="acoes">
       <a class="btn cheio" href="ler/">Ler ou ouvir on-line</a>
       <a class="btn" href="#baixar">Baixar o livro</a>
       <a class="btn" href="#audiolivro">Audiolivro</a>
-      <a class="btn" href="#video">Resumo narrado</a>
+      <a class="btn" href="#video">Vídeo narrado</a>
       <a class="btn" href="simulador/?lang=pt">Nautilus 3D</a>
     </div>
   </div>
@@ -126,15 +126,17 @@ footer{padding:30px 0 50px;color:var(--suave);font-size:.85em;text-align:center}
 </section>
 
 <section id="video">
-  <h2>Resumo narrado</h2>
-  <p class="sub">Uma viagem de nove minutos pelo livro, narrada com a voz de Marcelo Rovai (OmniVoice), sobre as gravuras de 1871, algumas animadas.</p>
+  <h2>Vídeo narrado</h2>
+  <p class="sub">O robozinho MJRoBot pergunta, e o Prof. Rovai conta a história do livro: as gravuras de 1871 ganham movimento, e o <em>Nautilus</em> em 3D mostra como navega, mergulha e ataca. 5 min 50 s.</p>
   <div class="video">
-    <video controls preload="metadata" poster="video/poster.jpg" playsinline>
-      <source src="video/vinte-mil-leguas-narrado-720p.mp4" type="video/mp4">
-      Seu navegador não reproduz vídeo. <a href="video/vinte-mil-leguas-narrado-720p.mp4">Baixe o arquivo MP4</a>.
+    <video controls preload="metadata" poster="video/poster-mjrobot.jpg" playsinline>
+      <source src="video/vinte-mil-leguas-mjrobot-720p.mp4" type="video/mp4">
+      <track kind="subtitles" src="video/vinte-mil-leguas-mjrobot.pt.vtt" srclang="pt-BR" label="Português">
+      Seu navegador não reproduz vídeo. <a href="video/vinte-mil-leguas-mjrobot-720p.mp4">Baixe o arquivo MP4</a>.
     </video>
   </div>
-  <p class="nota-video">Versão em 720p. O original em 1080p pode ser baixado na <a href="https://github.com/Mjrovai/Vinte-Mil-Leguas/releases/latest">página de releases</a>. Há também uma <a href="en/#video" lang="en">resumo narrado em inglês</a>.</p>
+  <div class="acoes" style="margin-top:.9em"><a class="btn" href="https://youtu.be/5AlDeytuI3I" target="_blank" rel="noopener">Assistir no YouTube ↗</a></div>
+  <p class="nota-video">Versão em 720p. No YouTube, o vídeo está em 1080p, com legendas em português, inglês e espanhol. O <a href="video/vinte-mil-leguas-narrado-720p.mp4">resumo anterior, de nove minutos</a>, continua disponível, também em 1080p na <a href="https://github.com/Mjrovai/Vinte-Mil-Leguas/releases/latest">página de releases</a>, e há um <a href="en/#summary" lang="en">resumo narrado em inglês</a>.</p>
 </section>
 
 <section id="banheira">
@@ -217,7 +219,8 @@ footer{padding:30px 0 50px;color:var(--suave);font-size:.85em;text-align:center}
     <dt>Gravuras</dt><dd>111 desenhos de Alphonse de Neuville e Édouard Riou, gravados por Hildibrand, da mesma edição (domínio público).</dd>
     <dt>Tradução</dt><dd>As traduções para o português e para o inglês foram feitas a partir do francês pelo Claude Opus 5.5, da Anthropic, sob a direção de Marcelo Rovai.</dd>
     <dt>Simulador 3D</dt><dd>Gerado pelo Claude Opus 5.5 sob a direção de Marcelo Rovai, a partir do texto de Verne e das gravuras.</dd>
-    <dt>Resumo narrado</dt><dd>Vídeo feito com o Hermes/Qwen4 e narração com o OmniVoice, a partir da voz de Marcelo Rovai, sob a direção dele. A animação das gravuras (dois clipes do modelo HappyHorse e o movimento da água e do redemoinho) foi gerada pelo Claude Opus 5.5, também sob a direção dele.</dd>
+    <dt>Vídeo narrado</dt><dd>Gerado pelo Claude Opus 5.6, da Anthropic, sob a direção de Marcelo Rovai, com o simulador 3D e as gravuras de 1871. O movimento das gravuras foi feito localmente com o modelo LTX-2.5. Narração na voz de Marcelo Rovai, clonada com o OmniVoice; a voz do MJRoBot também é sintética.</dd>
+    <dt>Resumo narrado (nove minutos)</dt><dd>Vídeo feito com o Hermes/Qwen4 e narração com o OmniVoice, a partir da voz de Marcelo Rovai, sob a direção dele. A animação das gravuras (dois clipes do modelo HappyHorse e o movimento da água e do redemoinho) foi gerada pelo Claude Opus 5.5, também sob a direção dele.</dd>
     <dt>Audiolivro</dt><dd>Narração na voz de Marcelo Rovai, clonada e gerada localmente com o OmniVoice num Mac; produção com o agente Hermes e o modelo DeepSeek V4.1 Flash, sob a direção de Marcelo Rovai. O player do livro on-line foi gerado pelo Claude Opus 5.5, sob a direção dele.</dd>
     <dt>Projeto</dt><dd>Marcelo Rovai · <a href="https://mjrovai.com">mjrovai.com</a> · <a href="https://github.com/Mjrovai/Vinte-Mil-Leguas">código no GitHub</a></dd>
   </dl>
