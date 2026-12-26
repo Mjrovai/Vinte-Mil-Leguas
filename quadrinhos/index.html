@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinte Mil Léguas Submarinas em quadrinhos</title>
+<meta name="description" content="Dois episódios em quadrinhos, em adaptação livre, de Vinte Mil Léguas Submarinas, de Júlio Verne.">
+<meta property="og:title" content="Vinte Mil Léguas Submarinas em quadrinhos">
+<meta property="og:image" content="https://mjrovai.github.io/Vinte-Mil-Leguas/quadrinhos/img/capa.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abismo:#05080b; --mar:#0b1a24; --mar2:#102733; --latao:#c9a96e; --latao2:#e2c992;
+  --papel:#efe6d2; --tinta:#2a2118; --sepia:#5a4320; --texto:#d9cfbb; --suave:#9fa8a6;
+}
+*{box-sizing:border-box}
+html{background:var(--abismo)}
+body{margin:0;font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.55;color:var(--texto);
+  background:radial-gradient(ellipse at 50% -10%, #17384a 0%, var(--mar) 38%, var(--abismo) 100%) fixed}
+a{color:var(--latao2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Cinzel',Georgia,serif;font-weight:500;letter-spacing:.06em;color:var(--latao2);margin:0}
+
+/* topo */
+.hero{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:48px;align-items:center;padding:64px 0 40px}
+.hero img{width:100%;height:auto;border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(201,169,110,.25)}
+.autor{font-family:'Cinzel',serif;letter-spacing:.3em;font-size:.85em;color:var(--latao)}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;margin:.25em 0 .4em}
+.hero p.lead{font-size:1.12em;margin:0 0 1.4em;max-width:36em}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.6em 1.15em;border-radius:3px;text-decoration:none;
+  font-family:'Cinzel',serif;font-size:.78em;letter-spacing:.12em;border:1px solid var(--latao);color:var(--latao2);transition:background .2s,color .2s}
+.btn:hover{background:var(--latao);color:var(--abismo)}
+.btn.cheio{background:var(--latao);color:var(--abismo)}
+.btn.cheio:hover{background:var(--latao2)}
+
+/* seções */
+section{padding:44px 0;border-top:1px solid rgba(201,169,110,.18)}
+section > h2{font-size:1.5rem;margin-bottom:.3em}
+section > p.sub{color:var(--suave);margin:0 0 1.4em;font-style:italic}
+
+/* vídeo */
+.video{position:relative;border-radius:4px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55);background:#000}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.nota-video{font-size:.9em;color:var(--suave);margin-top:.8em}
+
+/* cartões */
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.cartao{background:linear-gradient(180deg,rgba(16,39,51,.9),rgba(8,18,25,.95));border:1px solid rgba(201,169,110,.22);
+  border-radius:4px;padding:24px;display:flex;flex-direction:column}
+.cartao h3{font-size:1.1rem;margin-bottom:.5em}
+.cartao p{margin:0 0 1.2em;flex:1}
+.cartao .acoes{margin-top:auto}
+
+/* downloads */
+.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.dl{display:flex;flex-direction:column;gap:.2em;padding:18px 20px;border:1px solid rgba(201,169,110,.3);border-radius:4px;
+  text-decoration:none;color:var(--texto);background:rgba(5,8,11,.35);transition:border-color .2s,background .2s}
+.dl:hover{border-color:var(--latao);background:rgba(201,169,110,.08)}
+.dl b{font-family:'Cinzel',serif;font-weight:500;letter-spacing:.1em;color:var(--latao2)}
+.dl span{font-size:.9em;color:var(--suave)}
+
+/* créditos */
+.creditos{font-size:.95em}
+.creditos dl{display:grid;grid-template-columns:max-content 1fr;gap:.45em 1.4em;margin:0}
+.creditos dt{font-family:'Cinzel',serif;font-size:.8em;letter-spacing:.12em;color:var(--latao);padding-top:.2em}
+.creditos dd{margin:0}
+footer{padding:30px 0 50px;color:var(--suave);font-size:.85em;text-align:center}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  .hero{grid-template-columns:1fr;gap:28px;padding:36px 0 24px;text-align:center}
+  .hero img{max-width:240px;margin:0 auto;display:block}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .acoes{justify-content:center}
+  .creditos dl{grid-template-columns:1fr}
+  .creditos dt{padding-top:.6em}
+}
+.lang{position:absolute;top:16px;right:20px;font-family:'Cinzel',serif;font-size:.75em;letter-spacing:.14em;text-decoration:none;color:var(--latao);border:1px solid rgba(201,169,110,.4);padding:.35em .7em;border-radius:3px}
+.lang:hover{color:var(--latao2);border-color:var(--latao)}
+@media (max-width:760px){.hero{padding-top:64px}}
+
+.topo{padding:64px 0 34px} .topo h1{font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.15;margin:.3em 0 .5em}
+figure{margin:0 0 30px} figure img{display:block;width:100%;height:auto;background:#fff;border-radius:3px}
+.pag{display:block;cursor:zoom-in} figcaption{font-size:.9em;color:var(--suave);margin-top:.5em}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--abismo);overflow:auto}
+dialog img{display:block;width:max(100vw,1300px);height:auto;margin:auto}
+.fechar{position:fixed;top:12px;right:12px;font:500 16px 'Cinzel',serif;padding:.6em 1em;background:var(--abismo);color:var(--latao2);border:1px solid var(--latao);border-radius:3px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topo">
+  <a href="../">← Vinte Mil Léguas Submarinas</a>
+  <h1>Em quadrinhos</h1>
+  <p>Dois episódios em adaptação livre do romance de Júlio Verne. Comece por aqui; depois, veja a história narrada ou leia o livro, onde a aventura está completa. Toque numa página para ampliar.</p>
+  <div class="acoes"><a class="btn cheio" href="#monstro">1. A Caça ao Monstro de Aço</a> <a class="btn cheio" href="#terror">2. Do Fascínio ao Terror</a> <a class="btn" href="#limites">O que muda em relação ao livro</a></div>
+</header>
+<section id="monstro">
+  <h2>1. A Caça ao Monstro de Aço</h2>
+  <p class="sub">Do monstro que assombra os mares ao encontro com o capitão Nemo.</p>
+<figure>
+  <a class="pag" href="img/a01.webp"><img src="img/a01.webp" alt="Página 1: O monstro luminoso assombra os mares; o casco do Scotia é perfurado; Aronnax é procurado para explicar." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>1 / 12 · No livro: <a href="../ler/#cap-1-01">1ª parte, cap. I</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/a02.webp"><img src="img/a02.webp" alt="Página 2: Aronnax defende a tese do narval gigante e embarca com Conseil na Abraham Lincoln, do comandante Farragut." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>2 / 12 · No livro: <a href="../ler/#cap-1-02">1ª parte, cap. II</a> · <a href="../ler/#cap-1-03">1ª parte, cap. III</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/a03.webp"><img src="img/a03.webp" alt="Página 3: Ned Land, o arpoador, duvida do monstro; Aronnax explica a pressão nas profundezas." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>3 / 12 · No livro: <a href="../ler/#cap-1-04">1ª parte, cap. IV</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/a04.webp"><img src="img/a04.webp" alt="Página 4: Farragut dá três dias de prazo à busca; Ned avista uma luz no mar." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>4 / 12 · No livro: <a href="../ler/#cap-1-05">1ª parte, cap. V</a> · <a href="../ler/#cap-1-06">1ª parte, cap. VI</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/a05.webp"><img src="img/a05.webp" alt="Página 5: O monstro dá voltas na fragata, lança jatos de água e resiste aos tiros de canhão." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>5 / 12 · No livro: <a href="../ler/#cap-1-06">1ª parte, cap. VI</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/a06.webp"><img src="img/a06.webp" alt="Página 6: Ned lança o arpão contra o casco e Aronnax cai no mar." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>6 / 12 · No livro: <a href="../ler/#cap-1-06">1ª parte, cap. VI</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/a07.webp"><img src="img/a07.webp" alt="Página 7: Conseil salva Aronnax; os dois encontram Ned sobre o dorso metálico do submarino." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>7 / 12 · No livro: <a href="../ler/#cap-1-07">1ª parte, cap. VII</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/a08.webp"><img src="img/a08.webp" alt="Página 8: O submarino começa a mergulhar; homens mascarados levam os três para dentro." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>8 / 12 · No livro: <a href="../ler/#cap-1-07">1ª parte, cap. VII</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/a09.webp"><img src="img/a09.webp" alt="Página 9: Presos no escuro, os três recebem a visita do comandante e uma refeição em pratos com a letra N." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>9 / 12 · No livro: <a href="../ler/#cap-1-08">1ª parte, cap. VIII</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/a10.webp"><img src="img/a10.webp" alt="Página 10: O ar se renova; Ned, faminto, ataca o camareiro." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>10 / 12 · No livro: <a href="../ler/#cap-1-09">1ª parte, cap. IX</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/a11.webp"><img src="img/a11.webp" alt="Página 11: O comandante se revela: eles ficarão a bordo para sempre." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>11 / 12 · No livro: <a href="../ler/#cap-1-10">1ª parte, cap. X</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/a12.webp"><img src="img/a12.webp" alt="Página 12: O capitão Nemo recebe Aronnax à mesa; o Nautilus navega ao lado do narval imaginado." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>12 / 12 · No livro: <a href="../ler/#cap-1-10">1ª parte, cap. X</a></figcaption>
+</figure>
+</section>
+<section id="terror">
+  <h2>2. Do Fascínio ao Terror no <em>Nautilus</em></h2>
+  <p class="sub">Da floresta submarina de Crespo ao Maelstrom.</p>
+<figure>
+  <a class="pag" href="img/b01.webp"><img src="img/b01.webp" alt="Página 1: Aronnax, Ned Land e Conseil estão a bordo do Nautilus; Ned quer tomar o barco." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>1 / 12 · No livro: <a href="../ler/#cap-1-09">1ª parte, cap. IX</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/b02.webp"><img src="img/b02.webp" alt="Página 2: Nemo convida para uma caçada na ilha Crespo; Ned recusa o escafandro." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>2 / 12 · No livro: <a href="../ler/#cap-1-15">1ª parte, cap. XV</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/b03.webp"><img src="img/b03.webp" alt="Página 3: Passeio e caça na floresta submarina de Crespo." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>3 / 12 · No livro: <a href="../ler/#cap-1-16">1ª parte, cap. XVI</a> · <a href="../ler/#cap-1-17">1ª parte, cap. XVII</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/b04.webp"><img src="img/b04.webp" alt="Página 4: No oceano Índico, o grupo caminha até o reino do coral." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>4 / 12 · No livro: <a href="../ler/#cap-1-24">1ª parte, cap. XXIV</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/b05.webp"><img src="img/b05.webp" alt="Página 5: O enterro de um tripulante no cemitério de coral." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>5 / 12 · No livro: <a href="../ler/#cap-1-24">1ª parte, cap. XXIV</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/b06.webp"><img src="img/b06.webp" alt="Página 6: O Nautilus chega à banquisa, e Nemo decide passar por baixo do gelo." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>6 / 12 · No livro: <a href="../ler/#cap-2-13">2ª parte, cap. XIII</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/b07.webp"><img src="img/b07.webp" alt="Página 7: Nemo toma posse do Polo Sul; na volta, o gelo prende o Nautilus." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>7 / 12 · No livro: <a href="../ler/#cap-2-14">2ª parte, cap. XIV</a> · <a href="../ler/#cap-2-15">2ª parte, cap. XV</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/b08.webp"><img src="img/b08.webp" alt="Página 8: Falta ar a bordo; Nemo lança o Nautilus contra o gelo." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>8 / 12 · No livro: <a href="../ler/#cap-2-16">2ª parte, cap. XVI</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/b09.webp"><img src="img/b09.webp" alt="Página 9: O ataque dos polvos, o furacão e, em 1º de junho, os tiros de um navio de guerra." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>9 / 12 · No livro: <a href="../ler/#cap-2-18">2ª parte, cap. XVIII</a> · <a href="../ler/#cap-2-19">2ª parte, cap. XIX</a> · <a href="../ler/#cap-2-20">2ª parte, cap. XX</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/b10.webp"><img src="img/b10.webp" alt="Página 10: Depois do naufrágio do navio, Ned propõe a fuga." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>10 / 12 · No livro: <a href="../ler/#cap-2-21">2ª parte, cap. XXI</a> · <a href="../ler/#cap-2-22">2ª parte, cap. XXII</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/b11.webp"><img src="img/b11.webp" alt="Página 11: A fuga começa às dez da noite, e o Nautilus entra no Maelstrom." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>11 / 12 · No livro: <a href="../ler/#cap-2-22">2ª parte, cap. XXII</a></figcaption>
+</figure>
+<figure>
+  <a class="pag" href="img/b12.webp"><img src="img/b12.webp" alt="Página 12: O escaler se solta; os três acordam a salvo na Noruega." width="2000" height="1125" loading="lazy"></a>
+  <figcaption>12 / 12 · No livro: <a href="../ler/#cap-2-22">2ª parte, cap. XXII</a> · <a href="../ler/#cap-2-23">2ª parte, cap. XXIII</a></figcaption>
+</figure>
+</section>
+<section id="limites">
+  <h2>O que muda em relação ao livro</h2>
+  <p>Os desenhos foram gerados por inteligência artificial, e nem tudo saiu como Verne escreveu. Corrigimos algumas datas e falas; nos desenhos, ficaram estas diferenças:</p>
+  <ul>
+    <li><b>O <em>Nautilus</em> muda de forma</b> de uma página para outra. No livro, é um cilindro alongado de pontas cônicas, como um charuto, com 70 metros de comprimento. Veja o <a href="../simulador/?lang=pt">modelo em 3D</a>.</li>
+    <li><b>Há lampiões a bordo.</b> O <em>Nautilus</em> de Verne é iluminado por eletricidade.</li>
+    <li><b>Nemo e seus companheiros mudam</b> de rosto e de roupa entre os episódios e, às vezes, entre os quadros.</li>
+    <li><b>A <em>Abraham Lincoln</em> aparece com rodas de pás.</b> No livro, ela é movida a hélice. Em alguns quadros, a tripulação vê a própria fragata ao longe.</li>
+    <li><b>No cemitério de coral,</b> Conseil aparece sem escafandro. Na banquisa, Nemo vê outro submarino pela janela.</li>
+    <li><b>Muita coisa ficou de fora.</b> O segundo episódio salta do Índico para a Antártida, sem o mar Vermelho, o Mediterrâneo e a Atlântida, e mal mostra o ataque final de Nemo ao navio de guerra.</li>
+  </ul>
+  <p>Achou outras? Compare cada página com o capítulo indicado embaixo dela: é um bom exercício para a sala de aula.</p>
+</section>
+<section id="continuar">
+  <h2>Agora, a história completa</h2>
+  <p>Veja o vídeo de seis minutos em que o Prof. Rovai e o MJRoBot contam a história, ou vá direto ao romance, para ler ou ouvir.</p>
+  <div class="acoes"><a class="btn cheio" href="../#video">Ver a história narrada</a> <a class="btn" href="../ler/">Ler ou ouvir o livro</a></div>
+</section>
+<section class="creditos">
+  <h2>Créditos</h2>
+  <p>Quadrinhos gerados pelo Gemini Notebook, do Google, sob a direção de Marcelo Rovai, a partir do romance de Júlio Verne. Correções de texto e esta página: Claude Opus 5.6, da Anthropic, também sob a direção dele.</p>
+</section>
+</div>
+<footer><a href="../">Vinte Mil Léguas Submarinas</a> · Júlio Verne (1870)</footer>
+<dialog aria-label="Página ampliada"><img alt=""><button class="fechar">Fechar</button></dialog>
+<script>
+const d=document.querySelector('dialog'),g=d.querySelector('img');
+document.querySelectorAll('.pag').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const i=a.querySelector('img');g.src=i.src;g.alt=i.alt;d.showModal();d.scrollTo(0,0)}));
+d.addEventListener('click',e=>{if(e.target!==g)d.close()});
+</script>
+</body>
+</html>

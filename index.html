@@ -83,6 +83,27 @@ footer{padding:30px 0 50px;color:var(--suave);font-size:.85em;text-align:center}
 .lang{position:absolute;top:16px;right:20px;font-family:'Cinzel',serif;font-size:.75em;letter-spacing:.14em;text-decoration:none;color:var(--latao);border:1px solid rgba(201,169,110,.4);padding:.35em .7em;border-radius:3px}
 .lang:hover{color:var(--latao2);border-color:var(--latao)}
 @media (max-width:760px){.hero{padding-top:64px}}
+
+/* rádio */
+.radio{position:relative;max-width:680px;margin:0 auto}
+.radio svg{display:block;width:100%;height:auto}
+.radio button,.radio input{position:absolute;margin:0;padding:0;background:none;border:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.radio button{width:14.4%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);top:80.8%}
+.r-liga{left:23.9%}.r-sint{left:76.1%;touch-action:none}
+.r-dial{left:19.5%;width:61%;top:52.3%;height:13.3%;opacity:0}
+.radio button:focus-visible{outline:3px solid var(--latao2);outline-offset:3px}
+.radio:has(.r-dial:focus-visible) #agulha line{stroke-width:8}
+.r-rot{display:flex;justify-content:space-between;align-items:baseline;max-width:680px;margin:0 auto;padding:0 13%;font-family:'Cinzel',serif;font-size:.8em;letter-spacing:.08em;color:var(--latao2)}
+.aceso{opacity:.16;transition:opacity 1.4s}.on .aceso{opacity:1}
+.escala{fill:#d9b877;stroke:none;transition:fill 1.2s}.escala line{stroke:#d9b877;stroke-width:2;transition:stroke 1.2s}
+.on .escala{fill:#3a1c06}.on .escala line{stroke:#3a1c06}
+.fil{fill:none;stroke:#5a3b28;stroke-width:4;transition:stroke 1.4s,filter 1.4s}.on .fil{stroke:#ffb347;filter:drop-shadow(0 0 9px #ff7a1a)}
+.olho{opacity:.3;transition:opacity 1.4s}.on .olho{opacity:1;filter:saturate(2) brightness(1.9)}
+#iris{transform-origin:450px 620px}.on #iris{animation:olho .9s ease-in-out infinite alternate}
+@keyframes olho{0%{transform:scaleX(.9)}40%{transform:scaleX(.3)}70%{transform:scaleX(.7)}100%{transform:scaleX(.2)}}
+.botao{transition:transform .35s}#k1{transform:rotate(-120deg)}.on #k1{transform:rotate(0)}#k2{transition:none}
+details summary{cursor:pointer;color:var(--latao2)}
+@media (prefers-reduced-motion:reduce){.on #iris{animation:none}.botao{transition:none}}
 </style>
 </head>
 <body>
@@ -99,6 +120,8 @@ footer{padding:30px 0 50px;color:var(--suave);font-size:.85em;text-align:center}
       <a class="btn cheio" href="ler/">Ler ou ouvir on-line</a>
       <a class="btn" href="#baixar">Baixar o livro</a>
       <a class="btn" href="#audiolivro">Audiolivro</a>
+      <a class="btn" href="#quadrinhos">Quadrinhos</a>
+      <a class="btn" href="#radio">Rádio</a>
       <a class="btn" href="#video">Vídeo narrado</a>
       <a class="btn" href="simulador/?lang=pt">Nautilus 3D</a>
     </div>
@@ -124,6 +147,90 @@ footer{padding:30px 0 50px;color:var(--suave);font-size:.85em;text-align:center}
     </div>
   </div>
 </section>
+
+<section id="quadrinhos">
+  <h2>Em quadrinhos</h2>
+  <p class="sub">Dois episódios em adaptação livre, para começar a aventura. Depois, veja a história narrada ou leia o livro.</p>
+  <div class="cartoes">
+    <div class="cartao">
+      <a href="quadrinhos/#monstro"><img src="quadrinhos/img/capa.jpg" alt="Primeira página do episódio: o monstro luminoso, o casco do Scotia e o professor Aronnax" width="1000" height="562" loading="lazy" style="width:100%;height:auto;margin-bottom:1em"></a>
+      <h3>A Caça ao Monstro de Aço</h3>
+      <p>Do monstro que assombra os mares ao encontro com o capitão Nemo. 12 páginas.</p>
+      <div class="acoes"><a class="btn cheio" href="quadrinhos/#monstro">Ler o episódio 1</a></div>
+    </div>
+    <div class="cartao">
+      <a href="quadrinhos/#terror"><img src="quadrinhos/img/capa2.jpg" alt="Página do episódio: a fuga e o Nautilus à beira do Maelstrom" width="1000" height="562" loading="lazy" style="width:100%;height:auto;margin-bottom:1em"></a>
+      <h3>Do Fascínio ao Terror no <em>Nautilus</em></h3>
+      <p>Da floresta submarina de Crespo ao Maelstrom. 12 páginas.</p>
+      <div class="acoes"><a class="btn cheio" href="quadrinhos/#terror">Ler o episódio 2</a></div>
+    </div>
+  </div>
+  <p class="nota-video">Os desenhos foram gerados por inteligência artificial e têm diferenças em relação ao livro: <a href="quadrinhos/#limites">veja quais são</a>.</p>
+</section>
+
+<section id="radio">
+  <h2>No rádio: O Rombo no Casco do <em>Scotia</em></h2>
+  <p class="sub">Um narrador e um arquivista naval examinam diários de bordo e colisões para descobrir o que ataca os navios. Clique no botão da esquerda para ligar. 5 min 23 s.</p>
+  <div class="radio" id="aparelho">
+    <svg viewBox="0 0 900 770" aria-hidden="true">
+<defs>
+<linearGradient id="mad" x1="0" x2="1"><stop offset="0" stop-color="#3a180b"/><stop offset=".14" stop-color="#8a4720"/><stop offset=".5" stop-color="#a65c2b"/><stop offset=".86" stop-color="#84431e"/><stop offset="1" stop-color="#331408"/></linearGradient>
+<filter id="veio" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".12 .006" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .13 0 0 0 0 .04 0 0 0 0 .01 1.6 0 0 0 -.55"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<pattern id="pano" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#9a7b48"/><path d="M0 0L8 8M8 0L0 8" stroke="#5e4522" stroke-width="1.6"/><circle cx="4" cy="4" r="1" fill="#d8b878"/></pattern>
+<linearGradient id="latao" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dda4"/><stop offset=".45" stop-color="#b78d45"/><stop offset="1" stop-color="#6e4f20"/></linearGradient>
+<radialGradient id="baq" cx=".35" cy=".3"><stop offset="0" stop-color="#6b3524"/><stop offset="1" stop-color="#1c0b07"/></radialGradient>
+<linearGradient id="vidro" x1="0" x2="1"><stop offset="0" stop-color="#dfe9e6" stop-opacity=".4"/><stop offset=".4" stop-color="#8fa09c" stop-opacity=".08"/><stop offset="1" stop-color="#dfe9e6" stop-opacity=".25"/></linearGradient>
+<radialGradient id="luz" cy=".55" r=".75"><stop offset="0" stop-color="#fff0b8"/><stop offset=".55" stop-color="#f5b84a"/><stop offset="1" stop-color="#a85a12"/></radialGradient>
+<radialGradient id="som" cy=".9" r=".9"><stop offset="0" stop-color="#1a0c04" stop-opacity="0"/><stop offset="1" stop-color="#1a0c04" stop-opacity=".75"/></radialGradient>
+<clipPath id="cp"><path d="M125 372V300C125 155 275 88 450 88S775 155 775 300V372Z"/></clipPath>
+</defs>
+<ellipse cx="450" cy="742" rx="410" ry="20" fill="#000" opacity=".5"/>
+<rect x="110" y="706" width="110" height="36" rx="6" fill="#2a1008"/><rect x="680" y="706" width="110" height="36" rx="6" fill="#2a1008"/>
+<path d="M70 712V300C70 110 250 36 450 36S830 110 830 300V712Z" fill="url(#mad)"/><path d="M70 712V300C70 110 250 36 450 36S830 110 830 300V712Z" filter="url(#veio)" fill="#000"/>
+<path d="M70 712V300C70 110 250 36 450 36S830 110 830 300V712Z" fill="none" stroke="#260e06" stroke-width="8"/><path d="M88 700V302C88 126 258 54 450 54S812 126 812 302V700Z" fill="none" stroke="url(#latao)" stroke-width="4"/>
+<g clip-path="url(#cp)"><rect x="120" y="80" width="660" height="300" fill="url(#pano)"/><rect x="120" y="80" width="660" height="300" fill="url(#som)"/>
+<g stroke="#5a2b13" stroke-width="13"><line x1="391" y1="363" x2="124" y2="322"/><line x1="394" y1="351" x2="141" y2="257"/><line x1="399" y1="340" x2="170" y2="197"/><line x1="407" y1="331" x2="211" y2="144"/><line x1="416" y1="323" x2="262" y2="101"/><line x1="426" y1="317" x2="320" y2="69"/><line x1="438" y1="313" x2="384" y2="49"/><line x1="450" y1="312" x2="450" y2="42"/><line x1="462" y1="313" x2="516" y2="49"/><line x1="474" y1="317" x2="580" y2="69"/><line x1="484" y1="323" x2="638" y2="101"/><line x1="493" y1="331" x2="689" y2="144"/><line x1="501" y1="340" x2="730" y2="197"/><line x1="506" y1="351" x2="759" y2="257"/><line x1="509" y1="363" x2="776" y2="322"/></g><circle cx="450" cy="372" r="72" fill="#7a3d1b" stroke="url(#latao)" stroke-width="5"/>
+<text x="450" y="358" text-anchor="middle" font-family="Cinzel,serif" font-size="44" font-weight="700" fill="#e2c992">N</text></g>
+<path d="M125 372V300C125 155 275 88 450 88S775 155 775 300V372Z" fill="none" stroke="#2c1208" stroke-width="9"/>
+<rect x="138" y="392" width="624" height="124" rx="16" fill="url(#latao)"/><rect x="150" y="403" width="600" height="102" rx="9" fill="#2a1a0c"/><rect class="aceso" x="150" y="403" width="600" height="102" rx="9" fill="url(#luz)"/>
+<g class="escala" font-family="Cinzel,serif" font-size="17" font-weight="700"><line x1="185.0" x2="185.0" y1="452" y2="476"/><line x1="198.2" x2="198.2" y1="462" y2="476"/><line x1="211.5" x2="211.5" y1="462" y2="476"/><line x1="224.8" x2="224.8" y1="462" y2="476"/><line x1="238.0" x2="238.0" y1="462" y2="476"/><line x1="251.2" x2="251.2" y1="452" y2="476"/><line x1="264.5" x2="264.5" y1="462" y2="476"/><line x1="277.8" x2="277.8" y1="462" y2="476"/><line x1="291.0" x2="291.0" y1="462" y2="476"/><line x1="304.2" x2="304.2" y1="462" y2="476"/><line x1="317.5" x2="317.5" y1="452" y2="476"/><line x1="330.8" x2="330.8" y1="462" y2="476"/><line x1="344.0" x2="344.0" y1="462" y2="476"/><line x1="357.2" x2="357.2" y1="462" y2="476"/><line x1="370.5" x2="370.5" y1="462" y2="476"/><line x1="383.8" x2="383.8" y1="452" y2="476"/><line x1="397.0" x2="397.0" y1="462" y2="476"/><line x1="410.2" x2="410.2" y1="462" y2="476"/><line x1="423.5" x2="423.5" y1="462" y2="476"/><line x1="436.8" x2="436.8" y1="462" y2="476"/><line x1="450.0" x2="450.0" y1="452" y2="476"/><line x1="463.2" x2="463.2" y1="462" y2="476"/><line x1="476.5" x2="476.5" y1="462" y2="476"/><line x1="489.8" x2="489.8" y1="462" y2="476"/><line x1="503.0" x2="503.0" y1="462" y2="476"/><line x1="516.2" x2="516.2" y1="452" y2="476"/><line x1="529.5" x2="529.5" y1="462" y2="476"/><line x1="542.8" x2="542.8" y1="462" y2="476"/><line x1="556.0" x2="556.0" y1="462" y2="476"/><line x1="569.2" x2="569.2" y1="462" y2="476"/><line x1="582.5" x2="582.5" y1="452" y2="476"/><line x1="595.8" x2="595.8" y1="462" y2="476"/><line x1="609.0" x2="609.0" y1="462" y2="476"/><line x1="622.2" x2="622.2" y1="462" y2="476"/><line x1="635.5" x2="635.5" y1="462" y2="476"/><line x1="648.8" x2="648.8" y1="452" y2="476"/><line x1="662.0" x2="662.0" y1="462" y2="476"/><line x1="675.2" x2="675.2" y1="462" y2="476"/><line x1="688.5" x2="688.5" y1="462" y2="476"/><line x1="701.8" x2="701.8" y1="462" y2="476"/><line x1="715.0" x2="715.0" y1="452" y2="476"/><text x="185" y="438" text-anchor="start">LIVERPOOL</text><circle cx="185" cy="469" r="4.5"/><text x="310" y="497" text-anchor="middle">AUSTRÁLIA</text><circle cx="310" cy="469" r="4.5"/><text x="410" y="438" text-anchor="middle">NOVA YORK</text><circle cx="410" cy="469" r="4.5"/><text x="507" y="497" text-anchor="middle">JAPÃO</text><circle cx="507" cy="469" r="4.5"/><text x="630" y="438" text-anchor="middle">NAUTILUS</text><circle cx="630" cy="469" r="4.5"/></g>
+<g id="agulha"><line x1="185" x2="185" y1="408" y2="500" stroke="#c22014" stroke-width="4"/></g>
+<path d="M156 409H744V432Q450 446 156 460Z" fill="#fff" opacity=".1"/>
+<rect x="318" y="544" width="264" height="150" rx="14" fill="url(#latao)"/><rect x="327" y="553" width="246" height="132" rx="8" fill="#0d0806"/>
+<g transform="translate(368 0)"><path d="M-24 672V600C-24 560 24 560 24 600V672Z" fill="url(#vidro)" stroke="#b9c4c2" stroke-opacity=".55" stroke-width="2"/><rect x="-11" y="605" width="22" height="48" rx="3" fill="#4d4a45"/><path class="fil" d="M-5 655V598L0 590L5 598V655"/><rect x="-27" y="668" width="54" height="18" rx="3" fill="#191310"/></g><g transform="translate(532 0)"><path d="M-24 672V600C-24 560 24 560 24 600V672Z" fill="url(#vidro)" stroke="#b9c4c2" stroke-opacity=".55" stroke-width="2"/><rect x="-11" y="605" width="22" height="48" rx="3" fill="#4d4a45"/><path class="fil" d="M-5 655V598L0 590L5 598V655"/><rect x="-27" y="668" width="54" height="18" rx="3" fill="#191310"/></g>
+<circle cx="450" cy="620" r="33" fill="#141a14" stroke="url(#latao)" stroke-width="4"/><g class="olho"><circle cx="450" cy="620" r="27" fill="#1f5b2c"/><path id="iris" d="M450 620L433 599A27 27 0 0 1 467 599Z" fill="#0a1a0d"/><circle cx="450" cy="620" r="9" fill="#060a06"/></g>
+<g transform="translate(215 622)"><circle r="64" fill="#0d0705" opacity=".55" cy="5"/><g class="botao" id="k1"><circle r="58" fill="url(#baq)" stroke="#120806" stroke-width="3"/><g stroke="#0c0504" stroke-width="4"><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(0)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(15)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(30)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(45)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(60)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(75)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(90)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(105)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(120)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(135)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(150)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(165)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(180)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(195)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(210)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(225)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(240)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(255)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(270)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(285)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(300)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(315)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(330)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(345)"/></g><circle r="38" fill="url(#latao)" stroke="#5d431b" stroke-width="2"/><rect x="-3.5" y="-35" width="7" height="24" rx="3" fill="#3a1d10"/></g></g><g transform="translate(685 622)"><circle r="64" fill="#0d0705" opacity=".55" cy="5"/><g class="botao" id="k2"><circle r="58" fill="url(#baq)" stroke="#120806" stroke-width="3"/><g stroke="#0c0504" stroke-width="4"><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(0)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(15)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(30)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(45)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(60)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(75)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(90)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(105)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(120)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(135)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(150)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(165)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(180)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(195)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(210)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(225)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(240)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(255)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(270)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(285)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(300)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(315)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(330)"/><line x1="0" y1="-57" x2="0" y2="-49" transform="rotate(345)"/></g><circle r="38" fill="url(#latao)" stroke="#5d431b" stroke-width="2"/><rect x="-3.5" y="-35" width="7" height="24" rx="3" fill="#3a1d10"/></g></g>
+</svg>
+    <button class="r-liga" type="button" aria-pressed="false" aria-label="Ligar o rádio"></button>
+    <button class="r-sint" type="button" aria-label="Avançar 15 segundos" title="Clique: avança 15 s. Arraste: sintoniza."></button>
+    <input class="r-dial" type="range" min="0" max="323" value="0" step="1" aria-label="Posição no programa">
+  </div>
+  <div class="r-rot"><span id="r-ligar">Ligar</span><span id="r-tempo">0:00 / 5:23</span><span>Sintonia</span></div>
+  <audio id="programa" preload="none" src="audio/radio-scotia.m4a"></audio>
+  <noscript><audio controls src="audio/radio-scotia.m4a"></audio></noscript>
+  <p class="nota-video">Clique no mostrador para ir a outro trecho. O programa termina com uma dúvida que o livro responde: em <a href="ler/#cap-1-13">“Alguns números”</a> (1ª parte, cap. XIII), Nemo confirma a Aronnax que o <em>Nautilus</em> bateu no <em>Scotia</em> e diz que foi por acaso.</p>
+  <details class="nota-video"><summary>Ler a transcrição</summary><p>Abril de 1867, Doca Seca de Liverpool. Um rombo em triângulo isósceles fura o casco de ferro do Scotia. Esse caso abre o dossiê literário de Vinte Mil Léguas Submarinas, de Júlio Verne, o que perfurava navios em alto mar. Da sala de registros, nosso arquivista naval puxou o laudo. Em 13 de abril, o vapor Scotia da Cunard levou um choque enquanto os passageiros lanchavam. O navio resistiu pelos sete compartimentos estanques. A água invadiu o quinto e atrasou a viagem em três dias. Abaixo da linha d'água, o rasgo atravessou quatro centímetros de ferro como uma prensa de corte. E o que furou o casco recuou sem deixar rastro. Todo naufrágio sem causa virou culpa de um monstro.</p><p>A pista vinha de antes. Os diários de 1866 já anotavam algo estranho. E os registros desmontam qualquer causa comum. Em julho, perto da Austrália, o Governor Higginson julgou ver um recife até a massa lançar duas colunas de água. Um recife parado não faz isso. Três dias depois, o Cristobal Colón viu o mesmo corpo no Pacífico, a mais de 700 léguas. Nenhum destroço nem animal cruza isso tão rápido. Quinze dias depois, no Atlântico, outros dois vapores viram que o corpo superava as maiores baleias conhecidas, de 56 metros. No ano seguinte, o Moravian quebrou a quilha em algo fora das cartas. Na água, restou só um forte redemoinho. Recifes e destroços caíram. Sobraram duas apostas, um animal desconhecido ou uma máquina com motor.</p><p>A tese de um submarino caiu cedo. As grandes potências da Europa e da América negaram qualquer arma secreta. Em 30 de abril, o professor Pierre Aronnax, do Museu de Paris, propôs no New York Herald um narval gigante, uma baleia armada com esporão longo. Os Estados Unidos enviaram a fragata Abraham Lincoln, sob o comandante Farragut. Com ele foram Aronnax, seu criado Conseil e o arpoador Ned Land. Nos registros da viagem, só Ned Land duvidou. Em 30 de julho, rebateu Aronnax. Nem caudas nem presas abririam as chapas de ferro. Ciência oficial contra a prática do mar. O teste veio no Pacífico.</p><p>Em novembro, perto do Japão, Ned Land viu à noite um brilho elétrico oval sob a água, cercando a fragata em alta velocidade. Nos diários de 6 de novembro, a fragata forçou as caldeiras ao limite, perto de 20 milhas por hora. O alvo fugia a 30. O canhão de proa abriu fogo, mas a bala cônica deslizou pela superfície curva do alvo. O registro guarda o grito de um velho artilheiro. Ele disse que esse patife era blindado com chapas de 6 polegadas. À noite, de perto, Ned Land lançou o arpão. A ponta bateu num corpo duro e o brilho apagou na hora. Logo depois, o laudo da fragata registra o impacto. O choque quebrou a hélice e o leme. Bala ricocheteada, arpão rebatido, luz apagada. Aquilo não era um animal.</p><p>Com a pancada na fragata, Aronnax, Conseil e Ned Land caíram no mar. No escuro, escalaram o dorso do suposto monstro. No relato de bordo, Ned Land encerrou a dúvida. Avisou ao professor que esse bicho era feito de chapa de aço. Aronnax sentiu sob os pés um casco liso, de som metálico, feito de chapas aparafusadas e movido por hélice na popa. Ao amanhecer, uma placa se ergueu e oito homens de rosto velado puxaram os três para dentro. A embarcação se chamava Nautilus, comandada pelo capitão Nemo. Ele tirava do oceano e de carvão submarino a eletricidade para calor, luz, movimento e vida. Nos dados técnicos do relato, essa eletricidade movia bombas que guardavam ar para mergulhos fundos. Engenharia humana pura. O monstro dos diários nunca existiu. Era um submarino de aço movido à eletricidade.</p><p>No dossiê de Verne, resta uma dúvida. O capitão Nemo nunca confirma se foi o Nautilus que atingiu o Scotia e o Moravian.</p></details>
+</section>
+<script>
+(()=>{const $=i=>document.getElementById(i),a=$('programa'),r=$('aparelho'),L=r.querySelector('.r-liga'),K=r.querySelector('.r-sint'),D=r.querySelector('.r-dial'),T=323;
+const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');let pos=0;
+const pinta=()=>{$('agulha').style.transform=`translateX(${530*pos/T}px)`;$('k2').style.transform=`rotate(${-135+270*pos/T}deg)`;D.value=pos;D.setAttribute('aria-valuetext',f(pos)+' de '+f(T));$('r-tempo').textContent=f(pos)+' / '+f(T)};
+const vai=s=>{pos=Math.max(0,Math.min(T-1,s));if(a.readyState)a.currentTime=pos;pinta()};
+const liga=()=>{if(a.paused)a.play().catch(()=>{$('r-ligar').textContent='Não foi possível tocar'});else a.pause()};
+a.addEventListener('loadedmetadata',()=>{if(pos)a.currentTime=pos});
+a.addEventListener('timeupdate',()=>{if(!a.seeking&&a.readyState>1){pos=a.currentTime;pinta()}});
+const estado=()=>{const on=!a.paused;r.classList.toggle('on',on);L.setAttribute('aria-pressed',on);L.setAttribute('aria-label',on?'Desligar o rádio':'Ligar o rádio');$('r-ligar').textContent=on?'Desligar':'Ligar'};
+a.addEventListener('play',()=>{document.querySelectorAll('video').forEach(v=>v.pause());estado()});a.addEventListener('pause',estado);
+a.addEventListener('ended',()=>{pos=0;a.currentTime=0;pinta();estado()});
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>a.pause()));
+L.addEventListener('click',liga);D.addEventListener('input',()=>vai(+D.value));
+let x0=null,p0=0,moveu=false;
+K.addEventListener('pointerdown',e=>{x0=e.clientX;p0=pos;moveu=false;K.setPointerCapture(e.pointerId)});
+K.addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>4)moveu=true;if(moveu)vai(p0+d)});
+K.addEventListener('pointerup',()=>{x0=null});K.addEventListener('pointercancel',()=>{x0=null});
+K.addEventListener('click',()=>{if(!moveu)vai(pos+15);moveu=false});
+pinta()})();
+</script>
 
 <section id="video">
   <h2>Vídeo narrado</h2>
@@ -219,6 +326,8 @@ footer{padding:30px 0 50px;color:var(--suave);font-size:.85em;text-align:center}
     <dt>Gravuras</dt><dd>111 desenhos de Alphonse de Neuville e Édouard Riou, gravados por Hildibrand, da mesma edição (domínio público).</dd>
     <dt>Tradução</dt><dd>As traduções para o português e para o inglês foram feitas a partir do francês pelo Claude Opus 5.5, da Anthropic, sob a direção de Marcelo Rovai.</dd>
     <dt>Simulador 3D</dt><dd>Gerado pelo Claude Opus 5.5 sob a direção de Marcelo Rovai, a partir do texto de Verne e das gravuras.</dd>
+    <dt>Quadrinhos</dt><dd>Gerados pelo Gemini Notebook, do Google, sob a direção de Marcelo Rovai. Correções de texto e página de leitura: Claude Opus 5.6, também sob a direção dele.</dd>
+    <dt>Programa de rádio</dt><dd>Roteiro e vozes sintéticas gerados pelo Gemini Notebook, do Google, sob a direção de Marcelo Rovai. O rádio foi desenhado e programado pelo Claude Opus 5.6, também sob a direção dele.</dd>
     <dt>Vídeo narrado</dt><dd>Gerado pelo Claude Opus 5.6, da Anthropic, sob a direção de Marcelo Rovai, com o simulador 3D e as gravuras de 1871. O movimento das gravuras foi feito localmente com o modelo LTX-2.5. Narração na voz de Marcelo Rovai, clonada com o OmniVoice; a voz do MJRoBot também é sintética.</dd>
     <dt>Resumo narrado (nove minutos)</dt><dd>Vídeo feito com o Hermes/Qwen4 e narração com o OmniVoice, a partir da voz de Marcelo Rovai, sob a direção dele. A animação das gravuras (dois clipes do modelo HappyHorse e o movimento da água e do redemoinho) foi gerada pelo Claude Opus 5.5, também sob a direção dele.</dd>
     <dt>Audiolivro</dt><dd>Narração na voz de Marcelo Rovai, clonada e gerada localmente com o OmniVoice num Mac; produção com o agente Hermes e o modelo DeepSeek V4.1 Flash, sob a direção de Marcelo Rovai. O player do livro on-line foi gerado pelo Claude Opus 5.5, sob a direção dele.</dd>
