@@ -99,9 +99,11 @@ footer{padding:30px 0 50px;color:var(--suave);font-size:.85em;text-align:center}
 .on .escala{fill:#3a1c06}.on .escala line{stroke:#3a1c06}
 .fil{fill:none;stroke:#5a3b28;stroke-width:4;transition:stroke 1.4s,filter 1.4s}.on .fil{stroke:#ffb347;filter:drop-shadow(0 0 9px #ff7a1a)}
 .olho{opacity:.3;transition:opacity 1.4s}.on .olho{opacity:1;filter:saturate(2) brightness(1.9)}
-#iris{transform-origin:450px 620px}.on #iris{animation:olho .9s ease-in-out infinite alternate}
+#iris{transform-origin:450px 620px}.on #iris{animation:olho .9s ease-in-out infinite alternate}.pausado #iris{animation-play-state:paused}
 @keyframes olho{0%{transform:scaleX(.9)}40%{transform:scaleX(.3)}70%{transform:scaleX(.7)}100%{transform:scaleX(.2)}}
 .botao{transition:transform .35s}#k1{transform:rotate(-120deg)}.on #k1{transform:rotate(0)}#k2{transition:none}
+button.btn{background:none;cursor:pointer}button.btn.cheio{background:var(--latao)}button.btn:hover{background:var(--latao2)}
+.r-ctl{justify-content:center;margin-top:1em}#r-pausa{min-width:9.5em;justify-content:center}
 details summary{cursor:pointer;color:var(--latao2)}
 @media (prefers-reduced-motion:reduce){.on #iris{animation:none}.botao{transition:none}}
 </style>
@@ -206,6 +208,7 @@ details summary{cursor:pointer;color:var(--latao2)}
     <input class="r-dial" type="range" min="0" max="323" value="0" step="1" aria-label="Posição no programa">
   </div>
   <div class="r-rot"><span id="r-ligar">Ligar</span><span id="r-tempo">0:00 / 5:23</span><span>Sintonia</span></div>
+  <div class="acoes r-ctl"><button class="btn" type="button" id="r-volta" aria-label="Voltar 15 segundos">« 15 s</button><button class="btn cheio" type="button" id="r-pausa">Ouvir</button><button class="btn" type="button" id="r-avanca" aria-label="Avançar 15 segundos">15 s »</button></div>
   <audio id="programa" preload="none" src="audio/radio-scotia.m4a"></audio>
   <noscript><audio controls src="audio/radio-scotia.m4a"></audio></noscript>
   <p class="nota-video">Clique no mostrador para ir a outro trecho. O programa termina com uma dúvida que o livro responde: em <a href="ler/#cap-1-13">“Alguns números”</a> (1ª parte, cap. XIII), Nemo confirma a Aronnax que o <em>Nautilus</em> bateu no <em>Scotia</em> e diz que foi por acaso.</p>
@@ -213,17 +216,18 @@ details summary{cursor:pointer;color:var(--latao2)}
 </section>
 <script>
 (()=>{const $=i=>document.getElementById(i),a=$('programa'),r=$('aparelho'),L=r.querySelector('.r-liga'),K=r.querySelector('.r-sint'),D=r.querySelector('.r-dial'),T=323;
-const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');let pos=0;
+const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');let pos=0,espera=false;
 const pinta=()=>{$('agulha').style.transform=`translateX(${530*pos/T}px)`;$('k2').style.transform=`rotate(${-135+270*pos/T}deg)`;D.value=pos;D.setAttribute('aria-valuetext',f(pos)+' de '+f(T));$('r-tempo').textContent=f(pos)+' / '+f(T)};
 const vai=s=>{pos=Math.max(0,Math.min(T-1,s));if(a.readyState)a.currentTime=pos;pinta()};
-const liga=()=>{if(a.paused)a.play().catch(()=>{$('r-ligar').textContent='Não foi possível tocar'});else a.pause()};
+const liga=()=>{if(a.paused)a.play().catch(()=>{$('r-ligar').textContent='Não foi possível tocar'});else{espera=false;a.pause()}};
+const pausa=()=>{if(a.paused)liga();else{espera=true;a.pause()}};
 a.addEventListener('loadedmetadata',()=>{if(pos)a.currentTime=pos});
 a.addEventListener('timeupdate',()=>{if(!a.seeking&&a.readyState>1){pos=a.currentTime;pinta()}});
-const estado=()=>{const on=!a.paused;r.classList.toggle('on',on);L.setAttribute('aria-pressed',on);L.setAttribute('aria-label',on?'Desligar o rádio':'Ligar o rádio');$('r-ligar').textContent=on?'Desligar':'Ligar'};
+const estado=()=>{const toca=!a.paused;if(toca)espera=false;const on=toca||espera;$('r-pausa').textContent=toca?'Pausar':pos>0?'Continuar':'Ouvir';r.classList.toggle('pausado',espera);r.classList.toggle('on',on);L.setAttribute('aria-pressed',on);L.setAttribute('aria-label',on?'Desligar o rádio':'Ligar o rádio');$('r-ligar').textContent=on?'Desligar':'Ligar'};
 a.addEventListener('play',()=>{document.querySelectorAll('video').forEach(v=>v.pause());estado()});a.addEventListener('pause',estado);
-a.addEventListener('ended',()=>{pos=0;a.currentTime=0;pinta();estado()});
-document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>a.pause()));
-L.addEventListener('click',liga);D.addEventListener('input',()=>vai(+D.value));
+a.addEventListener('ended',()=>{espera=false;pos=0;a.currentTime=0;pinta();estado()});
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>{if(!a.paused)pausa()}));
+L.addEventListener('click',()=>{if(espera){espera=false;estado()}else liga()});$('r-pausa').addEventListener('click',pausa);$('r-volta').addEventListener('click',()=>vai(pos-15));$('r-avanca').addEventListener('click',()=>vai(pos+15));D.addEventListener('input',()=>vai(+D.value));
 let x0=null,p0=0,moveu=false;
 K.addEventListener('pointerdown',e=>{x0=e.clientX;p0=pos;moveu=false;K.setPointerCapture(e.pointerId)});
 K.addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>4)moveu=true;if(moveu)vai(p0+d)});
